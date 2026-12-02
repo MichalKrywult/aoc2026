@@ -1,21 +1,32 @@
 with open("input.txt") as file:
 
     line = file.readline().strip()
-    pattern = "roygbv"
-
-    distance=0
-    currentPosition=0
+    moves = {}
+    total=0
 
     for i in line:
-        for j, v in enumerate(pattern):
-            if i == v:
-                move = (j - currentPosition) % 6
+        if i in moves:
+            moves[i]+=1
+        else:
+            moves[i]=1
+        total+=1
 
-                if move == 0:
-                    move = 6
+    pattern = "roygbv"
+    optimalPattern = {"r":"rvbgyo","o":"orvbgy","y":"yorvbg","g":"gyorvb","b":"bgyorv","v":"vbgyor"}
 
-                distance += move
-                currentPosition = j
+    distance=0
+    currentPosition="r"
+
+    while(total>0):
+        for i,v in enumerate(optimalPattern[currentPosition]):
+            if v in moves and moves[v]!=0:
+                if i==0:
+                    distance+=6
+                else:
+                    distance+=6-i
+                currentPosition=v
+                moves[v] -= 1
                 break
+        total-=1
 
     print(distance)
